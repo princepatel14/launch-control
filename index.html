@@ -1,0 +1,784 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Control — Big Tech Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1522; --panel:#161D2C; --panel2:#1D2536; --line:#2A3448; --line-soft:#212a3c;
+    --text:#EAF0F8; --muted:#8B98AE; --muted2:#5f6c82;
+    --gold:#F2B138; --cyan:#52C7EE; --mint:#7BE0AD; --orange:#F2874E;
+    --violet:#9B8CFF; --pink:#EE6C8B; --green:#46C06A; --red:#E5624D;
+    --disp:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
+  body{
+    background-image:
+      linear-gradient(var(--line-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:44px 44px;
+    background-position:center top;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+  ::selection{background:var(--gold);color:#111}
+
+  /* ---- header ---- */
+  header{padding:34px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5vw,46px);margin:6px 0 4px;line-height:1.02;letter-spacing:-.01em}
+  h1 .glow{color:var(--gold)}
+  .sub{color:var(--muted);max-width:640px;font-size:14.5px;line-height:1.55}
+  .who{font-family:var(--mono);font-size:11.5px;color:var(--muted2);margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+  .who b{color:var(--cyan);font-weight:500}
+
+  /* ---- tabs ---- */
+  nav.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:18px 0 22px;border:1px solid var(--line);border-radius:12px;padding:5px;background:var(--panel);position:sticky;top:8px;z-index:20;backdrop-filter:blur(6px)}
+  .tab{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);background:none;border:0;padding:9px 13px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.15s}
+  .tab:hover{color:var(--text)}
+  .tab.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+  .tab .n{color:var(--gold);margin-right:7px;font-weight:700}
+
+  .view{display:none;animation:fade .25s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---- panels ---- */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+
+  /* ---- command center ---- */
+  .cc-top{display:grid;grid-template-columns:290px 1fr;gap:16px;margin-bottom:16px}
+  @media(max-width:820px){.cc-top{grid-template-columns:1fr}}
+  .gauge-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .gauge-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .ring-num{font-family:var(--disp);font-size:52px;font-weight:700;line-height:1}
+  .ring-sub{font-family:var(--mono);font-size:11px;color:var(--muted2)}
+  svg.ring{display:block}
+
+  .stat-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:520px){.stat-strip{grid-template-columns:1fr}}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-family:var(--disp);font-size:30px;font-weight:600;margin-top:4px}
+  .stat .v small{font-size:14px;color:var(--muted);font-weight:400}
+  .stat .row{display:flex;align-items:baseline;justify-content:space-between}
+
+  .tracks h3,.section-h{font-family:var(--disp);font-size:15px;letter-spacing:.02em;margin:0 0 4px}
+  .track{margin:14px 0}
+  .track .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;margin-bottom:6px}
+  .track .lab .pct{color:var(--muted)}
+  .bar{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+  .bar > i{display:block;height:100%;border-radius:6px;transition:width .5s cubic-bezier(.2,.7,.3,1)}
+
+  .countdown{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .cd-box{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:center;min-width:64px}
+  .cd-box b{display:block;font-family:var(--disp);font-size:24px;font-weight:600;color:var(--gold)}
+  .cd-box span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  input[type=date],input[type=number],input[type=text],select{font-family:var(--mono);background:var(--ink);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 9px;font-size:13px}
+  input:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+
+  .focus-list{list-style:none;margin:8px 0 0;padding:0}
+  .focus-list li{font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line-soft);color:var(--muted);display:flex;gap:9px}
+  .focus-list li:last-child{border:0}
+  .focus-list li b{color:var(--text);font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;margin-top:6px;flex:none}
+
+  /* ---- roadmap ---- */
+  .phase{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;background:var(--panel)}
+  .ph-head{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;user-select:none}
+  .ph-head:hover{background:var(--panel2)}
+  .ph-idx{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--ink);background:var(--gold);border-radius:8px;padding:6px 9px;flex:none}
+  .ph-meta{flex:1;min-width:0}
+  .ph-title{font-family:var(--disp);font-weight:600;font-size:16.5px}
+  .ph-sub{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px;display:flex;gap:12px;flex-wrap:wrap}
+  .ph-sub .tag{color:var(--cyan)}
+  .ph-prog{display:flex;align-items:center;gap:10px;flex:none}
+  .mini-bar{width:88px;height:6px;border-radius:5px;background:var(--panel2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+  .mini-bar>i{display:block;height:100%;transition:width .4s}
+  .ph-pct{font-family:var(--mono);font-size:12px;color:var(--muted);width:38px;text-align:right}
+  .chev{color:var(--muted);transition:.2s;flex:none}
+  .phase.open .chev{transform:rotate(90deg)}
+  .ph-body{display:none;padding:4px 18px 16px}
+  .phase.open .ph-body{display:block}
+  .module{margin-top:14px}
+  .mod-title{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin:0 0 8px;padding-top:8px;border-top:1px dashed var(--line-soft)}
+  .task{border-radius:8px;transition:.12s}
+  .task:hover{background:var(--panel2)}
+  .trow{display:flex;gap:11px;align-items:flex-start;padding:6px 6px;cursor:pointer}
+  .cb{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--line);flex:none;margin-top:1px;display:grid;place-items:center;transition:.15s;cursor:pointer}
+  .task.done .cb{background:var(--green);border-color:var(--green)}
+  .task.done .cb svg{opacity:1}
+  .cb svg{opacity:0;transition:.15s}
+  .task .txt{font-size:13.6px;line-height:1.5;flex:1}
+  .task.done .txt{color:var(--muted2);text-decoration:line-through}
+  .badge{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:20px;border:1px solid var(--line);color:var(--muted);flex:none;margin-top:2px}
+  .badge.adv{color:var(--gold);border-color:var(--gold)}
+  .tchev{color:var(--muted2);transition:.2s;flex:none;margin-top:3px}
+  .task.open .tchev{transform:rotate(90deg)}
+  .tdetail{display:none;padding:0 10px 10px 34px}
+  .task.open .tdetail{display:block;animation:fade .2s ease}
+  .tdetail ul{margin:4px 0 0;padding-left:15px}
+  .tdetail li{font-size:12.7px;color:var(--muted);line-height:1.55;margin:4px 0}
+  .tdetail li::marker{color:var(--cyan)}
+
+  /* ---- log ---- */
+  .counter{display:flex;align-items:center;gap:12px}
+  .counter .btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:18px;font-family:var(--mono);cursor:pointer}
+  .counter .btn:hover{border-color:var(--cyan)}
+  .counter .cnum{font-family:var(--disp);font-size:34px;font-weight:600;min-width:56px;text-align:center}
+  .lc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:640px){.lc-grid{grid-template-columns:1fr}}
+  .lc-cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .lc-cell .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .heat{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+  .cell{width:12px;height:12px;border-radius:3px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+  .cell.a{background:#26402f}.cell.b{background:#2f6b41}.cell.c{background:var(--green)}
+  .streak-num{font-family:var(--disp);font-size:44px;font-weight:700;color:var(--gold);line-height:1}
+
+  /* ---- applications ---- */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  tr:hover td{background:var(--panel2)}
+  .pill{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line)}
+  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .add-row input,.add-row select{flex:1;min-width:110px}
+  button.act{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 14px;cursor:pointer}
+  button.act:hover{border-color:var(--gold);color:var(--gold)}
+  button.act.gold{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+  .del{color:var(--red);cursor:pointer;font-family:var(--mono);font-size:12px;border:0;background:none}
+  .empty{color:var(--muted2);font-size:13px;padding:18px 0;text-align:center;font-family:var(--mono)}
+
+  /* ---- resources ---- */
+  .res-block h4{font-family:var(--disp);font-size:14px;margin:0 0 8px;color:var(--gold)}
+  .res-block ul{margin:0;padding-left:18px}
+  .res-block li{font-size:13px;margin:5px 0;color:var(--muted)}
+  .res-block li b{color:var(--text);font-weight:500}
+
+  .note{font-family:var(--mono);font-size:11.5px;color:var(--muted2);line-height:1.6;margin-top:22px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px}
+
+  /* today */
+  .etier{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:20px;border:1px solid var(--line)}
+  .etier.max{color:var(--red);border-color:var(--red)}
+  .etier.steady{color:var(--gold);border-color:var(--gold)}
+  .etier.recovery{color:var(--mint);border-color:var(--mint)}
+  .ebig{font-family:var(--disp);font-size:40px;font-weight:700;line-height:1;margin:8px 0 2px}
+  .emeta{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.7}
+  .emeta b{color:var(--text)}
+  .sblock{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line-soft)}
+  .sblock:last-child{border:0}
+  .stime{font-family:var(--mono);font-size:12px;color:var(--gold);flex:none;width:112px;padding-top:1px}
+  .sact{font-size:13.6px;line-height:1.5}
+  .ttask{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13.6px}
+  .ttask:last-child{border:0}
+  .ttask.done{color:var(--muted2);text-decoration:line-through}
+  .tk{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line);flex:none;margin-top:2px;display:grid;place-items:center}
+  .ttask.done .tk{background:var(--green);border-color:var(--green)}
+
+  /* capstone */
+  .proj{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(242,177,56,.05),transparent 40%),var(--panel);padding:22px;margin-bottom:18px}
+  .proj.flag{border-color:rgba(242,177,56,.4)}
+  .proj-name{font-family:var(--disp);font-size:20px;font-weight:600}
+  .flagtag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+  .tagline{color:var(--text);font-size:14.5px;line-height:1.55;margin:8px 0 16px;opacity:.92}
+  .blk{margin:16px 0}
+  .blk h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  .blk ul{margin:0;padding-left:17px}
+  .blk li{font-size:13.2px;color:var(--muted);line-height:1.55;margin:5px 0}
+  .blk li b{color:var(--text);font-weight:600}
+  .stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.stack-grid{grid-template-columns:1fr}}
+  .stack-cell{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stack-cell .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+  .stack-cell .v{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .proves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:640px){.proves{grid-template-columns:1fr}}
+  .prove{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px}
+  .prove b{color:var(--mint);display:block;font-family:var(--mono);font-size:11px;margin-bottom:2px}
+  .prove span{color:var(--muted)}
+  .sellkit{border:1px solid rgba(70,192,106,.35);border-radius:12px;background:rgba(70,192,106,.05);padding:14px 16px;margin-top:16px}
+  .sellkit .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:12px 0 5px}
+  .sellkit .k:first-child{margin-top:0}
+  .sellkit li{font-size:13px;color:var(--muted);line-height:1.55}
+  .sellkit .quote{color:var(--text);font-style:italic;border-left:2px solid var(--green);padding-left:11px;margin:2px 0;font-size:13px;line-height:1.55}
+  .sellkit ul{margin:2px 0;padding-left:17px}
+  code{font-family:var(--mono);font-size:.9em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--cyan)}
+  .save-flash{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--green);color:var(--green);font-family:var(--mono);font-size:11px;padding:8px 13px;border-radius:9px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+  .save-flash.show{opacity:1}
+  h2.vt{font-family:var(--disp);font-size:20px;margin:0 0 3px}
+  .vt-sub{color:var(--muted);font-size:13.5px;margin:0 0 18px;max-width:680px;line-height:1.5}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Off-Campus Ops · Google / Nvidia / Microsoft</div>
+    <h1>Launch <span class="glow">Control</span></h1>
+    <p class="sub">One console for the entire run — DSA to distributed systems to LLMs to the offer. Nothing left out. Check things off; it saves itself.</p>
+    <div class="who">
+      <span>PILOT: <b>Prince Patel</b></span>
+      <span>BASE: <b>Full-Stack · 2 yrs · Emerging Five</b></span>
+      <span>TARGET: <b>SWE — top package</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-v="cc"><span class="n">00</span>Command Center</button>
+    <button class="tab" data-v="today"><span class="n">01</span>Today</button>
+    <button class="tab" data-v="road"><span class="n">02</span>Roadmap</button>
+    <button class="tab" data-v="cap"><span class="n">03</span>Capstone</button>
+    <button class="tab" data-v="log"><span class="n">04</span>Grind Log</button>
+    <button class="tab" data-v="apps"><span class="n">05</span>Applications</button>
+    <button class="tab" data-v="res"><span class="n">06</span>Resources</button>
+  </nav>
+
+  <!-- ================= COMMAND CENTER ================= -->
+  <section class="view on" id="v-cc">
+    <div class="cc-top">
+      <div class="panel gauge-card">
+        <div class="gauge-lbl">Launch Readiness</div>
+        <svg class="ring" width="200" height="200" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="84" fill="none" stroke="var(--line)" stroke-width="14"/>
+          <circle id="readRing" cx="100" cy="100" r="84" fill="none" stroke="var(--gold)" stroke-width="14"
+            stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8"
+            transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.3,1)"/>
+          <text id="readNum" x="100" y="96" text-anchor="middle" font-family="Space Grotesk" font-size="46" font-weight="700" fill="var(--text)">0%</text>
+          <text x="100" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="var(--muted)">MISSION</text>
+        </svg>
+        <div class="ring-sub" id="readTasks">0 / 0 objectives complete</div>
+      </div>
+
+      <div class="panel">
+        <h3 class="section-h">Days to target date</h3>
+        <div class="countdown" style="margin:10px 0 4px">
+          <div class="cd-box"><b id="cdD">—</b><span>days</span></div>
+          <div class="cd-box"><b id="cdW">—</b><span>weeks</span></div>
+          <input type="date" id="targetDate" aria-label="Target date">
+        </div>
+        <div class="stat-strip" style="margin-top:16px">
+          <div class="stat"><div class="row"><span class="k">Problems Solved</span></div><div class="v" id="ccProbs">0</div></div>
+          <div class="stat"><div class="row"><span class="k">Current Streak</span></div><div class="v" id="ccStreak">0 <small>days</small></div></div>
+          <div class="stat"><div class="row"><span class="k">Study Hours</span></div><div class="v" id="ccHours">0</div></div>
+          <div class="stat"><div class="row"><span class="k">Apps in Pipeline</span></div><div class="v" id="ccApps">0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel tracks">
+        <h3 class="section-h">Track readiness</h3>
+        <div id="trackBars"></div>
+      </div>
+      <div class="panel">
+        <h3 class="section-h">The strategy in one screen</h3>
+        <ul class="focus-list">
+          <li><span class="dot" style="background:var(--gold)"></span><span><b>DSA is the gate.</b> ~450+ quality problems + a Codeforces rating climb. This alone unlocks the interview.</span></li>
+          <li><span class="dot" style="background:var(--mint)"></span><span><b>System design wins the level.</b> You have 2 yrs shipping real systems — lean into LLD + HLD to interview above new-grad.</span></li>
+          <li><span class="dot" style="background:var(--violet)"></span><span><b>AI/LLM is your edge</b> (esp. Nvidia). You already built an NLP pipeline + an agent — turn them into flagships.</span></li>
+          <li><span class="dot" style="background:var(--pink)"></span><span><b>Ship something they can't ignore</b> — a published npm/PyPI lib + a real distributed project + merged OSS PRs.</span></li>
+          <li><span class="dot" style="background:var(--green)"></span><span><b>Referrals decide off-campus.</b> Warm intros beat cold applies 10:1. Build the pipeline early, not last.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" id="ccNote">
+      Reality check, said with respect: no plan <i>guarantees</i> an offer at these companies — hiring has luck and timing baked in.
+      What this plan does is stack every controllable lever in your favour so an offer becomes a question of <i>when</i>. Treat it as ~6 focused
+      months alongside your job. Depth &gt; breadth. Consistency &gt; intensity. I'm not a career or financial advisor — negotiation tips here are
+      general and worth cross-checking with people who've recently gone through these loops.
+    </div>
+  </section>
+
+  <!-- ================= TODAY ================= -->
+  <section class="view" id="v-today">
+    <h2 class="vt">Today</h2>
+    <p class="vt-sub">Your day, planned by the agent around office hours and how you're feeling. Tell it your energy in Slack (<code>energy 8</code> or <code>energy drained</code>) and say <code>plan</code> — it appears here.</p>
+    <div class="grid g2">
+      <div class="panel">
+        <h3 class="section-h">Energy &amp; intensity</h3>
+        <div id="energyBox" style="margin-top:12px"></div>
+      </div>
+      <div class="panel">
+        <h3 class="section-h">Today's mission tasks</h3>
+        <div id="todayTasks" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3 class="section-h">Schedule</h3>
+      <div id="schedule" style="margin-top:12px"></div>
+    </div>
+    <div class="note" id="todayNote">
+      Waiting for the agent's plan. Once deployed, this mirrors <code>state.json</code> from your repo and refreshes every 60s.
+      When running only in preview, this stays empty — the loop lights up after you wire the agent (see DEPLOY.md).
+    </div>
+  </section>
+
+  <!-- ================= CAPSTONE ================= -->
+  <section class="view" id="v-cap">
+    <h2 class="vt">Capstone — build once, use everywhere, and sell it</h2>
+    <p class="vt-sub">The project designed so every track shows up in one build, so any interview question maps to "I built that." Ask the agent <code>pitch kavach</code> to regenerate the sell kit any time.</p>
+    <div id="projects"></div>
+  </section>
+
+
+    <h2 class="vt">The full roadmap</h2>
+    <p class="vt-sub">Phases run partly in parallel — DSA is the spine you touch daily; CS core, cloud, and ML run alongside it. Click a phase to expand. Every box you tick moves the gauges.</p>
+    <div id="roadmap"></div>
+  </section>
+
+  <!-- ================= GRIND LOG ================= -->
+  <section class="view" id="v-log">
+    <h2 class="vt">Grind log</h2>
+    <p class="vt-sub">The boring numbers that actually build the offer. Log daily — the streak and heatmap are your accountability.</p>
+    <div class="grid g2">
+      <div class="panel">
+        <h3 class="section-h">Problems solved</h3>
+        <div class="lc-grid" style="margin-top:12px">
+          <div class="lc-cell"><div class="k" style="color:var(--green)">Easy</div><div class="counter" style="justify-content:center"><button class="btn" data-diff="easy" data-d="-1">–</button><span class="cnum" id="cEasy">0</span><button class="btn" data-diff="easy" data-d="1">+</button></div></div>
+          <div class="lc-cell"><div class="k" style="color:var(--gold)">Medium</div><div class="counter" style="justify-content:center"><button class="btn" data-diff="med" data-d="-1">–</button><span class="cnum" id="cMed">0</span><button class="btn" data-diff="med" data-d="1">+</button></div></div>
+          <div class="lc-cell"><div class="k" style="color:var(--red)">Hard</div><div class="counter" style="justify-content:center"><button class="btn" data-diff="hard" data-d="-1">–</button><span class="cnum" id="cHard">0</span><button class="btn" data-diff="hard" data-d="1">+</button></div></div>
+        </div>
+        <div style="margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted)">
+          Total: <b id="cTotal" style="color:var(--text)">0</b> &nbsp;·&nbsp; Milestone: <b style="color:var(--gold)">450</b>
+        </div>
+        <div class="bar" style="margin-top:8px"><i id="probBar" style="background:var(--gold);width:0"></i></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="section-h">Consistency</h3>
+        <div style="display:flex;gap:22px;align-items:center;margin-top:14px">
+          <div style="text-align:center">
+            <div class="streak-num" id="logStreak">0</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em">DAY STREAK</div>
+          </div>
+          <div style="flex:1">
+            <button class="act gold" id="logToday" style="width:100%">✓ Log today's grind</button>
+            <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+              <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">+hours today</span>
+              <input type="number" id="hoursIn" min="0" max="24" step="0.5" value="2" style="width:70px">
+            </div>
+          </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted2);margin-top:14px">LAST 84 DAYS</div>
+        <div class="heat" id="heat"></div>
+      </div>
+    </div>
+    <div class="note">
+      Suggested daily template (weekday, ~4h): <b>2h DSA</b> (2–4 problems, one new pattern) · <b>1h</b> rotating CS-core / system design ·
+      <b>1h</b> project or ML. Weekends: a rated contest, 1–2 mock interviews, deep project work, one short blog post on what you learned.
+    </div>
+  </section>
+
+  <!-- ================= APPLICATIONS ================= -->
+  <section class="view" id="v-apps">
+    <h2 class="vt">Application pipeline</h2>
+    <p class="vt-sub">Off-campus is won here. Seed your wishlist now, chase referrals, and move each company through the stages. Referral &gt; cold apply, every time.</p>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Company</th><th>Role</th><th>Referral</th><th>Stage</th><th></th></tr></thead>
+        <tbody id="appBody"></tbody>
+      </table>
+      <div id="appEmpty" class="empty">No companies yet — add your first target below.</div>
+      <div class="add-row">
+        <input type="text" id="aCo" placeholder="Company (e.g. Google)">
+        <input type="text" id="aRole" placeholder="Role (e.g. SWE II)">
+        <select id="aRef"><option value="none">No referral</option><option value="asked">Referral asked</option><option value="got">Referral secured</option></select>
+        <select id="aStage">
+          <option>Wishlist</option><option>Applied</option><option>OA / Online test</option>
+          <option>Phone screen</option><option>Onsite loop</option><option>Offer</option><option>Rejected</option>
+        </select>
+        <button class="act gold" id="addApp">Add</button>
+      </div>
+    </div>
+    <div class="note">
+      <b>Loop cheatsheet.</b> Google: OA → 1–2 phone → onsite (coding ×2–3, system design if experienced, "Googleyness"/behavioral) → hiring committee.
+      Microsoft: OA → loop of coding + design + behavioral, often an "as-appropriate"/hiring-manager round. Nvidia: team-dependent — strong CS
+      fundamentals, frequently C++, plus systems/GPU or deep-learning depth depending on the team; coding + domain + behavioral. With 2 yrs of
+      experience you can apply to <i>both</i> new-grad and SWE-II pipelines — experienced loops weight system design and impact stories higher.
+    </div>
+  </section>
+
+  <!-- ================= RESOURCES ================= -->
+  <section class="view" id="v-res">
+    <h2 class="vt">Curated resources</h2>
+    <p class="vt-sub">Tight list — quality over quantity. One or two per topic, the ones people actually credit for their offers.</p>
+    <div class="grid g2">
+      <div class="panel res-block">
+        <h4>DSA & Competitive</h4>
+        <ul>
+          <li><b>NeetCode 150 / NeetCode.io</b> — the pattern backbone, watch the walkthroughs</li>
+          <li><b>Striver's A2Z + SDE Sheet</b> (takeUforward) — structured India-focused grind</li>
+          <li><b>LeetCode</b> — company-tagged lists + weekly/biweekly contests</li>
+          <li><b>Codeforces + AtCoder</b> — rating climb = top-package signal</li>
+          <li><b>CP-Algorithms</b> — reference for advanced algorithms</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>CS Fundamentals</h4>
+        <ul>
+          <li><b>OS:</b> OSTEP (free book) · <b>DBMS:</b> use-the-index-luke, CMU 15-445</li>
+          <li><b>Networks:</b> Kurose & Ross highlights, "High Performance Browser Networking"</li>
+          <li><b>OOP/Patterns:</b> Refactoring.Guru — design patterns + SOLID</li>
+          <li><b>Java concurrency:</b> "Java Concurrency in Practice" (skim the essentials)</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>System Design (LLD + HLD)</h4>
+        <ul>
+          <li><b>Designing Data-Intensive Applications</b> (Kleppmann) — the bible</li>
+          <li><b>System Design Interview</b> vol 1 & 2 (Alex Xu)</li>
+          <li><b>ByteByteGo</b>, <b>Grokking the System Design Interview</b></li>
+          <li><b>LLD:</b> Low Level Design primers + machine-coding repos on GitHub</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>Cloud, Servers & DevOps</h4>
+        <ul>
+          <li><b>Linux:</b> "The Linux Command Line" (free) — you already live in Termux</li>
+          <li><b>Docker + Kubernetes:</b> KodeKloud / official docs, deploy one real app</li>
+          <li><b>AWS</b> (you're OCI/AWS-certified) + GCP basics for Google context</li>
+          <li><b>CI/CD:</b> GitHub Actions · <b>IaC:</b> Terraform intro · <b>Obs:</b> Prometheus + Grafana</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>ML / Deep Learning</h4>
+        <ul>
+          <li><b>Math:</b> 3Blue1Brown (LA + calculus intuition), StatQuest</li>
+          <li><b>Andrew Ng</b> ML Specialization + <b>fast.ai</b> for hands-on DL</li>
+          <li><b>PyTorch</b> official tutorials (Nvidia-relevant) · CUDA/GPU basics later</li>
+          <li><b>Hands-On ML</b> (Géron) — scikit-learn + Keras/TF</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>LLMs, RAG & GenAI</h4>
+        <ul>
+          <li><b>"Attention Is All You Need"</b> + Jay Alammar's Illustrated Transformer</li>
+          <li><b>Hugging Face</b> course · <b>LangChain / LlamaIndex</b> docs</li>
+          <li><b>RAG:</b> pgvector / FAISS / Chroma, reranking, RAGAS eval</li>
+          <li><b>Fine-tuning:</b> LoRA/QLoRA (PEFT) · <b>Serving:</b> vLLM, quantization</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>Interview & Behavioral</h4>
+        <ul>
+          <li><b>Mocks:</b> Pramp, interviewing.io, peers — do 15–20</li>
+          <li><b>Behavioral:</b> build 10–12 STAR stories from real work (iKhedut scale, bank security, hackathons)</li>
+          <li><b>Tech Interview Handbook</b> (free, excellent)</li>
+        </ul>
+      </div>
+      <div class="panel res-block">
+        <h4>Getting the interview (off-campus)</h4>
+        <ul>
+          <li><b>Referrals:</b> LinkedIn alumni + employees; short, specific asks with your resume</li>
+          <li><b>Build in public:</b> post projects on LinkedIn/X — recruiters find you</li>
+          <li><b>Resume:</b> Jake's Resume (LaTeX/Overleaf), keep it 1 page, quantified</li>
+          <li><b>Apply fast:</b> within 24–48h of a posting going live</li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+      <button class="act" id="resetBtn">Reset all progress</button>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--muted2);align-self:center">Progress auto-saves to this dashboard.</span>
+    </div>
+  </section>
+</div>
+
+<div class="save-flash" id="flash">saved ✓</div>
+
+<script>
+/* ---------------- CURRICULUM DATA ---------------- */
+const TRACKS = {
+  dsa:{name:"DSA & Competitive",color:"var(--gold)"},
+  core:{name:"CS Fundamentals",color:"var(--cyan)"},
+  sys:{name:"System Design",color:"var(--mint)"},
+  cloud:{name:"Cloud & DevOps",color:"var(--orange)"},
+  ml:{name:"AI / ML / LLMs",color:"var(--violet)"},
+  proj:{name:"Projects & OSS",color:"var(--pink)"},
+  apply:{name:"Brand & Applications",color:"var(--green)"},
+};
+
+const PHASES = [{"t": "Baseline & War-Room Setup", "track": "apply", "wk": "Week 1", "tag": "Setup", "mods": [{"m": "Decide & configure", "items": [{"id": "baseline.0.0", "task": "Commit to your interview language — Java (your strength) for interviews; optionally C++ later for CP speed", "level": null, "detail": null}, {"id": "baseline.0.1", "task": "Create accounts: LeetCode, Codeforces, AtCoder; pin a public GitHub profile README", "level": null, "detail": null}, {"id": "baseline.0.2", "task": "Set up a blog (Hashnode/dev.to) — write as you learn, it signals depth", "level": null, "detail": null}, {"id": "baseline.0.3", "task": "Block recurring calendar time; use this dashboard daily", "level": null, "detail": null}]}, {"m": "Baseline & targets", "items": [{"id": "baseline.1.0", "task": "Take one timed rated contest + 5 mediums cold to measure your true level", "level": null, "detail": null}, {"id": "baseline.1.1", "task": "Rewrite resume: 1 page, ATS-clean, quantified (500K users, 40%, 35%, 60%)", "level": null, "detail": null}, {"id": "baseline.1.2", "task": "Target list: Dream (Google, Nvidia, Microsoft) · Strong (Atlassian, Adobe, Uber, Databricks, Rubrik) · Safety", "level": null, "detail": null}]}]}, {"t": "Java Refresh → Spring Mastery (Full Stack Depth)", "track": "core", "wk": "Weeks 2–6 (parallel)", "tag": "Your stack, taken to senior level", "mods": [{"m": "Core Java — revision & correction", "items": [{"id": "js.core.equalshash", "task": "equals() & hashCode() contract", "level": "core", "detail": ["Equal objects MUST return equal hashCodes; unequal objects should ideally differ.", "Override both together — never one alone.", "HashMap/HashSet rely on it; a broken contract silently loses entries.", "Use Objects.equals() and Objects.hash() to implement safely.", "Records generate a correct implementation for you."]}, {"id": "js.core.hashmap", "task": "HashMap internals", "level": "core", "detail": ["Backing array of buckets (Node[]); index = (n-1) & hash after bit-spreading.", "Collisions chain as a linked list; treeify to a red-black tree at ≥8 entries in a bin (table ≥64).", "Resizes (doubles) when size > capacity × load factor (0.75).", "Not thread-safe — use ConcurrentHashMap under concurrency.", "O(1) average get/put; degrades toward O(log n) in treeified bins."]}, {"id": "js.core.listperf", "task": "ArrayList vs LinkedList (and when to use what)", "level": "core", "detail": ["ArrayList: dynamic array, O(1) random access, O(n) mid-insert, grows ~1.5×.", "LinkedList: doubly-linked, O(1) add/remove at ends, O(n) index access.", "ArrayList wins in practice — cache locality beats theoretical O(1) insert.", "Use ArrayDeque, not LinkedList, for stack/queue needs."]}, {"id": "js.core.generics", "task": "Generics: erasure, bounds, PECS", "level": "core", "detail": ["Type erasure — generics are compile-time only; no `new T[]`, no primitives.", "Bounded types: <T extends Number>.", "PECS: Producer `extends`, Consumer `super`.", "Explains why you can't do `List<int>` or overload on generic type."]}, {"id": "js.core.streams", "task": "Streams API & functional Java", "level": "core", "detail": ["Lazy pipeline: intermediate ops (map/filter) + one terminal op (collect/reduce).", "Collectors: groupingBy, toMap, partitioningBy, joining.", "Stateless vs stateful ops (sorted/distinct); a stream is single-use.", "Parallel streams: only for large, CPU-bound, side-effect-free work.", "Method references and functional interfaces (Function, Predicate, Supplier)."]}, {"id": "js.core.optional", "task": "Optional & null-safety", "level": "core", "detail": ["Model 'maybe absent' return values, not fields/params.", "map / flatMap / filter chain safely.", "orElse (eager) vs orElseGet (lazy) — prefer orElseGet for expensive defaults.", "Never call get() without isPresent()."]}, {"id": "js.core.immutable", "task": "Immutability & records", "level": "core", "detail": ["final fields + defensive copies of mutable inputs = safe sharing across threads.", "records: auto equals/hashCode/toString, compact constructors for validation.", "Prefer immutable value objects for DTOs and domain values."]}]}, {"m": "JVM internals & memory (advanced)", "items": [{"id": "js.adv.jmm", "task": "Java Memory Model: happens-before, volatile", "level": "advanced", "detail": ["happens-before defines when one thread's writes are visible to another.", "volatile guarantees visibility + ordering — but NOT atomicity of compound ops.", "final fields are safely published after construction.", "Root cause of most 'works on my machine' concurrency bugs."]}, {"id": "js.adv.gc", "task": "Garbage collection & GC tuning", "level": "advanced", "detail": ["Generational heap: young (eden+survivor) → old; minor vs major/full GC.", "G1 (default): region-based, pause-time targets; ZGC/Shenandoah: sub-ms pauses.", "Tune -Xms/-Xmx, watch allocation rate & pause times, avoid full GCs.", "Memory leaks in Java = unintended strong references (static maps, listeners)."]}, {"id": "js.adv.classload", "task": "Class loading & JIT", "level": "advanced", "detail": ["Loaders: bootstrap → platform → application, with parent-delegation.", "JIT: interpret first, then C1/C2 compile hot paths; inlining & escape analysis.", "Static initialization order & lazy class init can surprise you."]}, {"id": "js.adv.refs", "task": "Reference types (strong/soft/weak/phantom)", "level": "advanced", "detail": ["Soft = cache-friendly (cleared before OOM); Weak = cleared eagerly (WeakHashMap).", "Phantom = post-mortem cleanup via ReferenceQueue.", "Choosing the wrong one causes leaks or premature eviction."]}]}, {"m": "Concurrency & multithreading (deep)", "items": [{"id": "js.conc.pools", "task": "Threads, ExecutorService & pool sizing", "level": "advanced", "detail": ["Runnable vs Callable/Future; never `new Thread()` in production code.", "ThreadPoolExecutor: core/max size, queue, rejection policy.", "Sizing: CPU-bound ≈ cores; I/O-bound ≈ cores × (1 + wait/compute).", "Prefer virtual threads (Project Loom) for massive I/O concurrency where available."]}, {"id": "js.conc.locks", "task": "synchronized vs Lock vs atomic vs volatile", "level": "advanced", "detail": ["synchronized: intrinsic, reentrant, simple; ReentrantLock: tryLock, fairness, conditions.", "Atomic (CAS) for counters/flags — lock-free, fast under low contention.", "volatile for visibility only; locks for atomicity + visibility.", "ReadWriteLock / StampedLock for read-heavy workloads."]}, {"id": "js.conc.cf", "task": "CompletableFuture & async composition", "level": "advanced", "detail": ["Compose async work: thenApply / thenCompose / thenCombine / allOf.", "Always pass an explicit executor — don't starve the common ForkJoinPool.", "Handle failures with exceptionally / handle."]}, {"id": "js.conc.collections", "task": "Concurrent collections", "level": "advanced", "detail": ["ConcurrentHashMap: bucket-level CAS + synchronized bins, no full-map lock.", "CopyOnWriteArrayList for read-mostly listener lists.", "BlockingQueue for producer-consumer pipelines."]}, {"id": "js.conc.bugs", "task": "Deadlock, race conditions, livelock", "level": "advanced", "detail": ["Deadlock's 4 conditions: mutual exclusion, hold-and-wait, no preemption, circular wait.", "Prevent via lock ordering, timeouts (tryLock), or lock-free structures.", "Code the classics once: producer-consumer, readers-writers, dining philosophers."]}]}, {"m": "Spring Boot core", "items": [{"id": "js.sb.ioc", "task": "IoC container & dependency injection", "level": "core", "detail": ["Container creates/wires beans; you declare, Spring assembles.", "Prefer constructor injection (immutable, testable, no field-reflection).", "@Component/@Service/@Repository vs @Configuration + @Bean.", "Understand why field injection hurts testability."]}, {"id": "js.sb.lifecycle", "task": "Bean lifecycle & scopes", "level": "core", "detail": ["Instantiate → populate deps → *Aware callbacks → BeanPostProcessors → @PostConstruct → destroy.", "Scopes: singleton (default), prototype, request, session.", "BeanPostProcessor is how AOP/transactions get woven in."]}, {"id": "js.sb.autoconfig", "task": "Auto-configuration & external config", "level": "core", "detail": ["Starters + @EnableAutoConfiguration wire sensible defaults via @Conditional beans.", "application.yml, @ConfigurationProperties for typed config, profiles per env.", "Override any auto-config by defining your own bean."]}, {"id": "js.sb.rest", "task": "Production-grade REST APIs", "level": "core", "detail": ["@RestController + @RequestMapping; return ResponseEntity with correct status codes.", "Bean Validation (@Valid, @NotNull) at the boundary.", "Global error handling with @ControllerAdvice + @ExceptionHandler.", "Never expose entities — map to DTOs (MapStruct); version your API."]}]}, {"m": "Spring Data & persistence", "items": [{"id": "js.data.jpa", "task": "Spring Data JPA & repositories", "level": "core", "detail": ["Derived query methods, @Query (JPQL/native), Pageable pagination.", "Entity mapping, relationships, and cascade types.", "Projections for read models."]}, {"id": "js.data.nplus1", "task": "The N+1 problem", "level": "advanced", "detail": ["LAZY association accessed in a loop fires N extra queries.", "Fixes: JOIN FETCH, @EntityGraph, @BatchSize, or a projection/DTO query.", "Detect it early with SQL logging / Hibernate statistics."]}, {"id": "js.data.tx", "task": "@Transactional deeply", "level": "advanced", "detail": ["Propagation (REQUIRED, REQUIRES_NEW, NESTED) and isolation levels.", "Rollback rules: only unchecked exceptions roll back by default.", "Self-invocation pitfall: internal method calls bypass the proxy → no transaction.", "Keep transactions short; never span external/network calls."]}, {"id": "js.data.migrations", "task": "Schema migrations (Flyway/Liquibase)", "level": "core", "detail": ["Version-controlled, repeatable DB changes — never hand-edit prod schema.", "Runs on startup; keeps every environment in sync."]}]}, {"m": "Spring Security (you already ship this — now own every layer)", "items": [{"id": "js.sec.chain", "task": "Filter chain & architecture", "level": "advanced", "detail": ["SecurityFilterChain = ordered filters; each request passes through them.", "DelegatingFilterProxy bridges servlet filters to Spring beans.", "AuthN populates SecurityContext; AuthZ checks it downstream."]}, {"id": "js.sec.authn", "task": "Authentication mechanics", "level": "core", "detail": ["AuthenticationManager → AuthenticationProvider → UserDetailsService.", "PasswordEncoder = BCrypt/Argon2; never store plaintext.", "Stateless (JWT) vs stateful (session) trade-offs."]}, {"id": "js.sec.jwt", "task": "JWT flow end-to-end", "level": "core", "detail": ["Login → issue signed JWT (header.payload.signature) → client sends Bearer token.", "A filter validates signature + expiry, loads the user into SecurityContext.", "Access + refresh token pattern; rotate/blacklist on logout.", "This is your banking module — be able to defend every line."]}, {"id": "js.sec.oauth", "task": "OAuth2 / OIDC & method security", "level": "advanced", "detail": ["Authorization Code flow; act as a resource server validating tokens.", "Scopes/roles → @PreAuthorize / @PostAuthorize.", "CORS config; CSRF (needed for cookie sessions, not for stateless JWT APIs)."]}]}, {"m": "Spring advanced (AOP, testing, ops)", "items": [{"id": "js.aop.core", "task": "AOP & how Spring 'magic' works", "level": "advanced", "detail": ["Cross-cutting concerns (logging, tx, security) via @Aspect + pointcuts.", "JDK dynamic proxy (interfaces) vs CGLIB (classes).", "Explains the self-invocation limitation for @Transactional/@Cacheable/@Async."]}, {"id": "js.test.strategy", "task": "Testing pyramid in Spring", "level": "core", "detail": ["Unit (Mockito) → slice tests (@WebMvcTest, @DataJpaTest) → @SpringBootTest.", "MockMvc for controllers; Testcontainers for a real DB in integration tests.", "Fast, deterministic tests are a senior signal."]}, {"id": "js.ops.observe", "task": "Actuator, metrics & caching", "level": "advanced", "detail": ["Actuator health/metrics endpoints; Micrometer → Prometheus.", "Caching abstraction: @Cacheable/@CacheEvict with a Redis backend + TTL.", "@Async and @Scheduled with dedicated task executors."]}]}, {"m": "Reactive & microservices (advanced — the top-bar stretch)", "items": [{"id": "js.reactive.webflux", "task": "WebFlux & reactive programming", "level": "advanced", "detail": ["Non-blocking stack: Mono (0–1) / Flux (0–N), backpressure.", "Shines for high-concurrency, I/O-bound services; wrong for CPU-bound work.", "Never block inside a reactive chain; R2DBC for reactive DB access."]}, {"id": "js.cloud.patterns", "task": "Spring Cloud & microservice patterns", "level": "advanced", "detail": ["Config server, service discovery (Eureka), API gateway (Spring Cloud Gateway).", "Resilience4j: circuit breaker, retry, rate limiter, bulkhead.", "Distributed tracing (Micrometer Tracing + Zipkin/Tempo), correlation IDs.", "Sync (REST/Feign) vs async (Kafka) comms; saga for distributed transactions."]}, {"id": "js.prod.hardening", "task": "Production hardening & 12-factor", "level": "advanced", "detail": ["HikariCP pool tuning; graceful shutdown; K8s liveness/readiness probes.", "Structured logging with MDC/correlation IDs (logs + metrics + traces).", "Externalized config & secrets; dependency & container scanning.", "Load-test before you claim a number."]}]}]}, {"t": "DSA I — Foundations", "track": "dsa", "wk": "Weeks 2–5", "tag": "Learn pattern → execute set", "mods": [{"m": "Complexity & toolkit", "items": [{"id": "dsaifoun.0.0", "task": "Big-O, amortized analysis, space — reason about any snippet", "level": null, "detail": null}, {"id": "dsaifoun.0.1", "task": "Java for interviews: Arrays/Collections idioms, StringBuilder, PriorityQueue, Deque, sorting with comparators", "level": null, "detail": null}]}, {"m": "Arrays & Hashing — learn: freq maps, prefix sums", "items": [{"id": "dsaifoun.1.0", "task": "Two Sum", "level": null, "detail": null}, {"id": "dsaifoun.1.1", "task": "Group Anagrams", "level": null, "detail": null}, {"id": "dsaifoun.1.2", "task": "Top K Frequent Elements", "level": null, "detail": null}, {"id": "dsaifoun.1.3", "task": "Product of Array Except Self", "level": null, "detail": null}, {"id": "dsaifoun.1.4", "task": "Valid Sudoku", "level": null, "detail": null}, {"id": "dsaifoun.1.5", "task": "Longest Consecutive Sequence", "level": null, "detail": null}, {"id": "dsaifoun.1.6", "task": "Subarray Sum Equals K (prefix sum)", "level": null, "detail": null}]}, {"m": "Two Pointers — learn: converging & partition pointers", "items": [{"id": "dsaifoun.2.0", "task": "Valid Palindrome", "level": null, "detail": null}, {"id": "dsaifoun.2.1", "task": "Two Sum II", "level": null, "detail": null}, {"id": "dsaifoun.2.2", "task": "3Sum", "level": null, "detail": null}, {"id": "dsaifoun.2.3", "task": "Container With Most Water", "level": null, "detail": null}, {"id": "dsaifoun.2.4", "task": "Trapping Rain Water", "level": null, "detail": null}]}, {"m": "Sliding Window — learn: fixed vs variable window", "items": [{"id": "dsaifoun.3.0", "task": "Best Time to Buy & Sell Stock", "level": null, "detail": null}, {"id": "dsaifoun.3.1", "task": "Longest Substring Without Repeating Characters", "level": null, "detail": null}, {"id": "dsaifoun.3.2", "task": "Longest Repeating Character Replacement", "level": null, "detail": null}, {"id": "dsaifoun.3.3", "task": "Permutation in String", "level": null, "detail": null}, {"id": "dsaifoun.3.4", "task": "Minimum Window Substring", "level": null, "detail": null}, {"id": "dsaifoun.3.5", "task": "Sliding Window Maximum", "level": null, "detail": null}]}, {"m": "Stack — learn: matching + monotonic stack", "items": [{"id": "dsaifoun.4.0", "task": "Valid Parentheses", "level": null, "detail": null}, {"id": "dsaifoun.4.1", "task": "Min Stack", "level": null, "detail": null}, {"id": "dsaifoun.4.2", "task": "Evaluate Reverse Polish Notation", "level": null, "detail": null}, {"id": "dsaifoun.4.3", "task": "Generate Parentheses", "level": null, "detail": null}, {"id": "dsaifoun.4.4", "task": "Daily Temperatures", "level": null, "detail": null}, {"id": "dsaifoun.4.5", "task": "Car Fleet", "level": null, "detail": null}, {"id": "dsaifoun.4.6", "task": "Largest Rectangle in Histogram", "level": null, "detail": null}]}, {"m": "Binary Search — learn: boundaries + search-on-answer", "items": [{"id": "dsaifoun.5.0", "task": "Binary Search", "level": null, "detail": null}, {"id": "dsaifoun.5.1", "task": "Search a 2D Matrix", "level": null, "detail": null}, {"id": "dsaifoun.5.2", "task": "Koko Eating Bananas", "level": null, "detail": null}, {"id": "dsaifoun.5.3", "task": "Search in Rotated Sorted Array", "level": null, "detail": null}, {"id": "dsaifoun.5.4", "task": "Find Minimum in Rotated Sorted Array", "level": null, "detail": null}, {"id": "dsaifoun.5.5", "task": "Median of Two Sorted Arrays", "level": null, "detail": null}]}, {"m": "Linked List — learn: fast/slow, in-place reversal", "items": [{"id": "dsaifoun.6.0", "task": "Reverse Linked List", "level": null, "detail": null}, {"id": "dsaifoun.6.1", "task": "Merge Two Sorted Lists", "level": null, "detail": null}, {"id": "dsaifoun.6.2", "task": "Reorder List", "level": null, "detail": null}, {"id": "dsaifoun.6.3", "task": "Remove Nth Node From End", "level": null, "detail": null}, {"id": "dsaifoun.6.4", "task": "Copy List with Random Pointer", "level": null, "detail": null}, {"id": "dsaifoun.6.5", "task": "Add Two Numbers", "level": null, "detail": null}, {"id": "dsaifoun.6.6", "task": "Linked List Cycle", "level": null, "detail": null}, {"id": "dsaifoun.6.7", "task": "LRU Cache", "level": null, "detail": null}]}]}, {"t": "DSA II — Trees, Heaps, Backtracking", "track": "dsa", "wk": "Weeks 5–8", "tag": "Non-linear", "mods": [{"m": "Trees — learn: DFS/BFS templates, BST property", "items": [{"id": "dsaiitre.0.0", "task": "Invert Binary Tree", "level": null, "detail": null}, {"id": "dsaiitre.0.1", "task": "Maximum Depth", "level": null, "detail": null}, {"id": "dsaiitre.0.2", "task": "Diameter of Binary Tree", "level": null, "detail": null}, {"id": "dsaiitre.0.3", "task": "Balanced Binary Tree", "level": null, "detail": null}, {"id": "dsaiitre.0.4", "task": "Same Tree", "level": null, "detail": null}, {"id": "dsaiitre.0.5", "task": "Subtree of Another Tree", "level": null, "detail": null}, {"id": "dsaiitre.0.6", "task": "Lowest Common Ancestor of BST", "level": null, "detail": null}, {"id": "dsaiitre.0.7", "task": "Binary Tree Level Order Traversal", "level": null, "detail": null}, {"id": "dsaiitre.0.8", "task": "Right Side View", "level": null, "detail": null}, {"id": "dsaiitre.0.9", "task": "Count Good Nodes", "level": null, "detail": null}, {"id": "dsaiitre.0.10", "task": "Validate BST", "level": null, "detail": null}, {"id": "dsaiitre.0.11", "task": "Kth Smallest in BST", "level": null, "detail": null}, {"id": "dsaiitre.0.12", "task": "Construct Tree from Preorder & Inorder", "level": null, "detail": null}, {"id": "dsaiitre.0.13", "task": "Serialize and Deserialize Binary Tree", "level": null, "detail": null}, {"id": "dsaiitre.0.14", "task": "Binary Tree Maximum Path Sum", "level": null, "detail": null}]}, {"m": "Heap / Priority Queue — learn: top-K & two-heap patterns", "items": [{"id": "dsaiitre.1.0", "task": "Kth Largest Element in a Stream", "level": null, "detail": null}, {"id": "dsaiitre.1.1", "task": "Last Stone Weight", "level": null, "detail": null}, {"id": "dsaiitre.1.2", "task": "K Closest Points to Origin", "level": null, "detail": null}, {"id": "dsaiitre.1.3", "task": "Kth Largest Element in Array", "level": null, "detail": null}, {"id": "dsaiitre.1.4", "task": "Task Scheduler", "level": null, "detail": null}, {"id": "dsaiitre.1.5", "task": "Find Median from Data Stream", "level": null, "detail": null}, {"id": "dsaiitre.1.6", "task": "Merge K Sorted Lists", "level": null, "detail": null}]}, {"m": "Tries — learn: prefix tree structure", "items": [{"id": "dsaiitre.2.0", "task": "Implement Trie", "level": null, "detail": null}, {"id": "dsaiitre.2.1", "task": "Design Add and Search Words", "level": null, "detail": null}, {"id": "dsaiitre.2.2", "task": "Word Search II", "level": null, "detail": null}]}, {"m": "Backtracking — learn: choose/explore/unchoose template", "items": [{"id": "dsaiitre.3.0", "task": "Subsets", "level": null, "detail": null}, {"id": "dsaiitre.3.1", "task": "Combination Sum", "level": null, "detail": null}, {"id": "dsaiitre.3.2", "task": "Permutations", "level": null, "detail": null}, {"id": "dsaiitre.3.3", "task": "Subsets II", "level": null, "detail": null}, {"id": "dsaiitre.3.4", "task": "Combination Sum II", "level": null, "detail": null}, {"id": "dsaiitre.3.5", "task": "Word Search", "level": null, "detail": null}, {"id": "dsaiitre.3.6", "task": "Palindrome Partitioning", "level": null, "detail": null}, {"id": "dsaiitre.3.7", "task": "Letter Combinations of Phone Number", "level": null, "detail": null}, {"id": "dsaiitre.3.8", "task": "N-Queens", "level": null, "detail": null}]}]}, {"t": "DSA III — Graphs", "track": "dsa", "wk": "Weeks 8–11", "tag": "Heavily tested", "mods": [{"m": "Traversal & grids — learn: BFS/DFS on grids & adjacency", "items": [{"id": "dsaiiigr.0.0", "task": "Number of Islands", "level": null, "detail": null}, {"id": "dsaiiigr.0.1", "task": "Clone Graph", "level": null, "detail": null}, {"id": "dsaiiigr.0.2", "task": "Max Area of Island", "level": null, "detail": null}, {"id": "dsaiiigr.0.3", "task": "Pacific Atlantic Water Flow", "level": null, "detail": null}, {"id": "dsaiiigr.0.4", "task": "Surrounded Regions", "level": null, "detail": null}, {"id": "dsaiiigr.0.5", "task": "Rotting Oranges", "level": null, "detail": null}, {"id": "dsaiiigr.0.6", "task": "Walls and Gates", "level": null, "detail": null}]}, {"m": "Topological sort & DSU — learn: Kahn's + Union-Find", "items": [{"id": "dsaiiigr.1.0", "task": "Course Schedule", "level": null, "detail": null}, {"id": "dsaiiigr.1.1", "task": "Course Schedule II", "level": null, "detail": null}, {"id": "dsaiiigr.1.2", "task": "Graph Valid Tree", "level": null, "detail": null}, {"id": "dsaiiigr.1.3", "task": "Number of Connected Components", "level": null, "detail": null}, {"id": "dsaiiigr.1.4", "task": "Redundant Connection", "level": null, "detail": null}, {"id": "dsaiiigr.1.5", "task": "Alien Dictionary", "level": null, "detail": null}]}, {"m": "Shortest paths & MST — learn: Dijkstra, Bellman-Ford, Prim/Kruskal", "items": [{"id": "dsaiiigr.2.0", "task": "Network Delay Time (Dijkstra)", "level": null, "detail": null}, {"id": "dsaiiigr.2.1", "task": "Cheapest Flights Within K Stops (Bellman-Ford)", "level": null, "detail": null}, {"id": "dsaiiigr.2.2", "task": "Min Cost to Connect All Points (MST)", "level": null, "detail": null}, {"id": "dsaiiigr.2.3", "task": "Swim in Rising Water", "level": null, "detail": null}, {"id": "dsaiiigr.2.4", "task": "Word Ladder", "level": null, "detail": null}]}, {"m": "Contest habit", "items": [{"id": "dsaiiigr.3.0", "task": "Weekly LeetCode contest — no skips", "level": null, "detail": null}, {"id": "dsaiiigr.3.1", "task": "First Codeforces Div 3/4 contests done", "level": null, "detail": null}]}]}, {"t": "DSA IV — DP & Greedy", "track": "dsa", "wk": "Weeks 11–14", "tag": "The separator", "mods": [{"m": "1-D DP — learn: memo → tabulation conversion", "items": [{"id": "dsaivdpg.0.0", "task": "Climbing Stairs", "level": null, "detail": null}, {"id": "dsaivdpg.0.1", "task": "Min Cost Climbing Stairs", "level": null, "detail": null}, {"id": "dsaivdpg.0.2", "task": "House Robber", "level": null, "detail": null}, {"id": "dsaivdpg.0.3", "task": "House Robber II", "level": null, "detail": null}, {"id": "dsaivdpg.0.4", "task": "Longest Palindromic Substring", "level": null, "detail": null}, {"id": "dsaivdpg.0.5", "task": "Palindromic Substrings", "level": null, "detail": null}, {"id": "dsaivdpg.0.6", "task": "Decode Ways", "level": null, "detail": null}, {"id": "dsaivdpg.0.7", "task": "Coin Change", "level": null, "detail": null}, {"id": "dsaivdpg.0.8", "task": "Maximum Product Subarray", "level": null, "detail": null}, {"id": "dsaivdpg.0.9", "task": "Word Break", "level": null, "detail": null}, {"id": "dsaivdpg.0.10", "task": "Longest Increasing Subsequence", "level": null, "detail": null}, {"id": "dsaivdpg.0.11", "task": "Partition Equal Subset Sum", "level": null, "detail": null}]}, {"m": "2-D & knapsack DP — learn: grid DP + 0/1 vs unbounded", "items": [{"id": "dsaivdpg.1.0", "task": "Unique Paths", "level": null, "detail": null}, {"id": "dsaivdpg.1.1", "task": "Longest Common Subsequence", "level": null, "detail": null}, {"id": "dsaivdpg.1.2", "task": "Best Time to Buy/Sell with Cooldown", "level": null, "detail": null}, {"id": "dsaivdpg.1.3", "task": "Coin Change II", "level": null, "detail": null}, {"id": "dsaivdpg.1.4", "task": "Target Sum", "level": null, "detail": null}, {"id": "dsaivdpg.1.5", "task": "Interleaving String", "level": null, "detail": null}, {"id": "dsaivdpg.1.6", "task": "Edit Distance", "level": null, "detail": null}, {"id": "dsaivdpg.1.7", "task": "Distinct Subsequences", "level": null, "detail": null}, {"id": "dsaivdpg.1.8", "task": "Burst Balloons", "level": null, "detail": null}, {"id": "dsaivdpg.1.9", "task": "Regular Expression Matching", "level": null, "detail": null}]}, {"m": "Greedy & intervals — learn: exchange argument, sort-by-end", "items": [{"id": "dsaivdpg.2.0", "task": "Maximum Subarray (Kadane)", "level": null, "detail": null}, {"id": "dsaivdpg.2.1", "task": "Jump Game", "level": null, "detail": null}, {"id": "dsaivdpg.2.2", "task": "Jump Game II", "level": null, "detail": null}, {"id": "dsaivdpg.2.3", "task": "Gas Station", "level": null, "detail": null}, {"id": "dsaivdpg.2.4", "task": "Hand of Straights", "level": null, "detail": null}, {"id": "dsaivdpg.2.5", "task": "Merge Triplets", "level": null, "detail": null}, {"id": "dsaivdpg.2.6", "task": "Partition Labels", "level": null, "detail": null}, {"id": "dsaivdpg.2.7", "task": "Merge Intervals", "level": null, "detail": null}, {"id": "dsaivdpg.2.8", "task": "Insert Interval", "level": null, "detail": null}, {"id": "dsaivdpg.2.9", "task": "Non-overlapping Intervals", "level": null, "detail": null}, {"id": "dsaivdpg.2.10", "task": "Meeting Rooms II", "level": null, "detail": null}]}]}, {"t": "DSA V — Advanced + CP Climb", "track": "dsa", "wk": "Weeks 14–18", "tag": "Top-package lever", "mods": [{"m": "Advanced structures", "items": [{"id": "dsavadva.0.0", "task": "Segment Tree — build, point update, range query (implement from scratch)", "level": null, "detail": null}, {"id": "dsavadva.0.1", "task": "Fenwick / BIT — prefix sums with updates", "level": null, "detail": null}, {"id": "dsavadva.0.2", "task": "Sparse Table — static range min/max", "level": null, "detail": null}, {"id": "dsavadva.0.3", "task": "Monotonic deque problems; sqrt decomposition (concept)", "level": null, "detail": null}]}, {"m": "Advanced DP & bits", "items": [{"id": "dsavadva.1.0", "task": "DP on trees (e.g., House Robber III)", "level": null, "detail": null}, {"id": "dsavadva.1.1", "task": "Bitmask DP (e.g., Travelling Salesman pattern)", "level": null, "detail": null}, {"id": "dsavadva.1.2", "task": "Digit DP (intro)", "level": null, "detail": null}, {"id": "dsavadva.1.3", "task": "Bit tricks: XOR patterns, counting bits, single number variants", "level": null, "detail": null}]}, {"m": "Math & strings", "items": [{"id": "dsavadva.2.0", "task": "Modular arithmetic, fast power, sieve of Eratosthenes, gcd/lcm, nCr with mod", "level": null, "detail": null}, {"id": "dsavadva.2.1", "task": "KMP prefix function", "level": null, "detail": null}, {"id": "dsavadva.2.2", "task": "Z-function", "level": null, "detail": null}, {"id": "dsavadva.2.3", "task": "Rabin-Karp rolling hash", "level": null, "detail": null}]}, {"m": "Competitive push", "items": [{"id": "dsavadva.3.0", "task": "Codeforces climb: regular Div 2/3, target Specialist → Expert", "level": null, "detail": null}, {"id": "dsavadva.3.1", "task": "CSES Problem Set: 30+ problems from Sorting/DP/Graph sections", "level": null, "detail": null}, {"id": "dsavadva.3.2", "task": "Reach ~450 total quality problems", "level": null, "detail": null}]}]}, {"t": "CS Fundamentals", "track": "core", "wk": "Weeks 8–14 (parallel)", "tag": "OS·DBMS·Net", "mods": [{"m": "Operating Systems", "items": [{"id": "csfundam.0.0", "task": "Processes vs threads, context switching, scheduling algorithms", "level": null, "detail": null}, {"id": "csfundam.0.1", "task": "Memory: virtual memory, paging, segmentation, TLB, page replacement", "level": null, "detail": null}, {"id": "csfundam.0.2", "task": "Concurrency: race conditions, mutex vs semaphore, deadlock (conditions, prevention)", "level": null, "detail": null}, {"id": "csfundam.0.3", "task": "Producer-consumer, readers-writers, dining philosophers — code them in Java", "level": null, "detail": null}]}, {"m": "Databases", "items": [{"id": "csfundam.1.0", "task": "Normalization 1NF→BCNF with examples", "level": null, "detail": null}, {"id": "csfundam.1.1", "task": "Indexing: B+ trees, clustered vs non-clustered, covering indexes", "level": null, "detail": null}, {"id": "csfundam.1.2", "task": "Transactions: ACID, isolation levels & anomalies (dirty/non-repeatable/phantom)", "level": null, "detail": null}, {"id": "csfundam.1.3", "task": "Locking vs MVCC; query plans & optimization; write 20 tricky SQL queries (joins, window functions)", "level": null, "detail": null}]}, {"m": "Networks", "items": [{"id": "csfundam.2.0", "task": "OSI vs TCP/IP; TCP handshake, flow & congestion control; TCP vs UDP", "level": null, "detail": null}, {"id": "csfundam.2.1", "task": "What happens when you type a URL — DNS → TCP → TLS → HTTP, end to end", "level": null, "detail": null}, {"id": "csfundam.2.2", "task": "HTTP/1.1 vs 2 vs 3, caching headers, cookies vs tokens; TLS handshake", "level": null, "detail": null}]}, {"m": "OOP & patterns", "items": [{"id": "csfundam.3.0", "task": "SOLID with Java examples you can defend", "level": null, "detail": null}, {"id": "csfundam.3.1", "task": "Patterns: Singleton, Factory, Builder, Strategy, Observer, Decorator, Adapter, Facade, Proxy, Command", "level": null, "detail": null}]}]}, {"t": "Low-Level Design / Machine Coding", "track": "sys", "wk": "Weeks 14–16", "tag": "LLD", "mods": [{"m": "Foundations", "items": [{"id": "lowlevel.0.0", "task": "Apply SOLID + patterns to real designs; clean, testable, DI-based structure", "level": null, "detail": null}, {"id": "lowlevel.0.1", "task": "Learn the LLD interview format: requirements → entities → interfaces → code", "level": null, "detail": null}]}, {"m": "Design & code these", "items": [{"id": "lowlevel.1.0", "task": "Parking Lot", "level": null, "detail": null}, {"id": "lowlevel.1.1", "task": "Elevator System", "level": null, "detail": null}, {"id": "lowlevel.1.2", "task": "Vending Machine", "level": null, "detail": null}, {"id": "lowlevel.1.3", "task": "Splitwise", "level": null, "detail": null}, {"id": "lowlevel.1.4", "task": "BookMyShow / ticket booking", "level": null, "detail": null}, {"id": "lowlevel.1.5", "task": "Rate Limiter (token bucket + sliding window)", "level": null, "detail": null}, {"id": "lowlevel.1.6", "task": "LRU + LFU Cache", "level": null, "detail": null}, {"id": "lowlevel.1.7", "task": "Notification Service", "level": null, "detail": null}, {"id": "lowlevel.1.8", "task": "Chess / Tic-Tac-Toe engine", "level": null, "detail": null}]}, {"m": "Practice", "items": [{"id": "lowlevel.2.0", "task": "3–4 timed 2-hour machine-coding rounds", "level": null, "detail": null}, {"id": "lowlevel.2.1", "task": "Get structure/extensibility feedback", "level": null, "detail": null}]}]}, {"t": "High-Level System Design", "track": "sys", "wk": "Weeks 16–20", "tag": "HLD", "mods": [{"m": "Fundamentals", "items": [{"id": "highleve.0.0", "task": "Scalability, latency vs throughput, back-of-envelope estimation", "level": null, "detail": null}, {"id": "highleve.0.1", "task": "CAP, consistency models, availability patterns, consistent hashing, bloom filters, idempotency", "level": null, "detail": null}]}, {"m": "Building blocks", "items": [{"id": "highleve.1.0", "task": "Load balancing (L4/L7), caching layers (Redis, CDN), cache invalidation strategies", "level": null, "detail": null}, {"id": "highleve.1.1", "task": "SQL vs NoSQL, sharding, replication, partitioning, leader election", "level": null, "detail": null}, {"id": "highleve.1.2", "task": "Queues & streams: Kafka, RabbitMQ, pub/sub, exactly-once semantics", "level": null, "detail": null}, {"id": "highleve.1.3", "task": "Search (Elasticsearch), object storage, microservices, event-driven, CQRS, saga", "level": null, "detail": null}]}, {"m": "Design real systems (whiteboard each)", "items": [{"id": "highleve.2.0", "task": "URL Shortener / Pastebin", "level": null, "detail": null}, {"id": "highleve.2.1", "task": "News Feed (Twitter/Instagram)", "level": null, "detail": null}, {"id": "highleve.2.2", "task": "Chat (WhatsApp)", "level": null, "detail": null}, {"id": "highleve.2.3", "task": "Video streaming (YouTube/Netflix)", "level": null, "detail": null}, {"id": "highleve.2.4", "task": "Ride matching (Uber)", "level": null, "detail": null}, {"id": "highleve.2.5", "task": "Collaborative editing (Google Docs)", "level": null, "detail": null}, {"id": "highleve.2.6", "task": "Distributed cache", "level": null, "detail": null}, {"id": "highleve.2.7", "task": "Payment system", "level": null, "detail": null}, {"id": "highleve.2.8", "task": "Web crawler", "level": null, "detail": null}, {"id": "highleve.2.9", "task": "Notification fan-out", "level": null, "detail": null}]}, {"m": "Anchor reading", "items": [{"id": "highleve.3.0", "task": "Designing Data-Intensive Applications (full pass)", "level": null, "detail": null}, {"id": "highleve.3.1", "task": "Alex Xu vol 1 & 2", "level": null, "detail": null}]}]}, {"t": "Servers, Cloud & DevOps", "track": "cloud", "wk": "Weeks 18–22 (parallel)", "tag": "Infra", "mods": [{"m": "Linux & networking", "items": [{"id": "serversc.0.0", "task": "Shell mastery, processes, permissions, systemd, cron (you live in Termux already)", "level": null, "detail": null}, {"id": "serversc.0.1", "task": "Nginx reverse proxy + TLS; gRPC vs REST; WebSockets", "level": null, "detail": null}]}, {"m": "Containers & orchestration", "items": [{"id": "serversc.1.0", "task": "Docker: images, layers, multi-stage builds, compose", "level": null, "detail": null}, {"id": "serversc.1.1", "task": "Kubernetes: pods, deployments, services, ingress, configmaps/secrets, HPA — deploy something real", "level": null, "detail": null}]}, {"m": "Cloud & pipelines", "items": [{"id": "serversc.2.0", "task": "AWS deep-ish (you're certified): EC2, Lambda, S3, RDS, DynamoDB, VPC, IAM, SQS/SNS, CloudWatch", "level": null, "detail": null}, {"id": "serversc.2.1", "task": "GCP basics for Google context", "level": null, "detail": null}, {"id": "serversc.2.2", "task": "CI/CD with GitHub Actions (build→test→deploy)", "level": null, "detail": null}, {"id": "serversc.2.3", "task": "Terraform intro", "level": null, "detail": null}, {"id": "serversc.2.4", "task": "Observability: Prometheus + Grafana + structured logging + tracing", "level": null, "detail": null}]}, {"m": "Prove it", "items": [{"id": "serversc.3.0", "task": "One project fully containerized, on cloud, with CI/CD + monitoring dashboards", "level": null, "detail": null}]}]}, {"t": "Python Advanced + Math for ML", "track": "ml", "wk": "Weeks 16–20 (parallel)", "tag": "Fundamental correction", "mods": [{"m": "Python advanced correction (you know it — sharpen it)", "items": [{"id": "pythonad.0.0", "task": "Data model: dunder methods, iterators/generators, context managers", "level": null, "detail": null}, {"id": "pythonad.0.1", "task": "Decorators (with args), closures, functools; typing & mypy", "level": null, "detail": null}, {"id": "pythonad.0.2", "task": "Async: asyncio, await, tasks — when it helps and when it doesn't", "level": null, "detail": null}, {"id": "pythonad.0.3", "task": "Performance: profiling, GIL truth, multiprocessing vs threading", "level": null, "detail": null}]}, {"m": "NumPy & Pandas fluency", "items": [{"id": "pythonad.1.0", "task": "NumPy: broadcasting, vectorization, axis logic, linalg module", "level": null, "detail": null}, {"id": "pythonad.1.1", "task": "Pandas: groupby, merge/join, reshaping, time series, method chaining", "level": null, "detail": null}, {"id": "pythonad.1.2", "task": "Matplotlib/Seaborn: the 6 plots you'll actually use", "level": null, "detail": null}]}, {"m": "Linear algebra", "items": [{"id": "pythonad.2.0", "task": "Vectors, dot product, norms, projections", "level": null, "detail": null}, {"id": "pythonad.2.1", "task": "Matrices: multiplication as transformation, rank, inverse", "level": null, "detail": null}, {"id": "pythonad.2.2", "task": "Eigenvalues/eigenvectors; SVD (intuition + why PCA works)", "level": null, "detail": null}]}, {"m": "Probability & statistics", "items": [{"id": "pythonad.3.0", "task": "Random variables, distributions (normal, binomial, Poisson)", "level": null, "detail": null}, {"id": "pythonad.3.1", "task": "Bayes theorem, conditional probability", "level": null, "detail": null}, {"id": "pythonad.3.2", "task": "Expectation, variance, covariance, correlation", "level": null, "detail": null}, {"id": "pythonad.3.3", "task": "Hypothesis testing, p-values, confidence intervals; MLE intuition", "level": null, "detail": null}]}, {"m": "Calculus & optimization", "items": [{"id": "pythonad.4.0", "task": "Derivatives, partials, gradients, chain rule (backprop is just this)", "level": null, "detail": null}, {"id": "pythonad.4.1", "task": "Gradient descent variants: SGD, momentum, Adam; convexity intuition", "level": null, "detail": null}]}]}, {"t": "Classic Machine Learning", "track": "ml", "wk": "Weeks 20–24", "tag": "Regression → ensembles", "mods": [{"m": "Supervised — regression", "items": [{"id": "classicm.0.0", "task": "Linear regression from scratch (NumPy) + sklearn", "level": null, "detail": null}, {"id": "classicm.0.1", "task": "Regularization: Ridge, Lasso, ElasticNet", "level": null, "detail": null}, {"id": "classicm.0.2", "task": "Metrics: MSE, MAE, R²; residual analysis", "level": null, "detail": null}]}, {"m": "Supervised — classification", "items": [{"id": "classicm.1.0", "task": "Logistic regression (from scratch once)", "level": null, "detail": null}, {"id": "classicm.1.1", "task": "KNN, Naive Bayes, SVM (kernel intuition)", "level": null, "detail": null}, {"id": "classicm.1.2", "task": "Decision Trees: gini/entropy, pruning", "level": null, "detail": null}, {"id": "classicm.1.3", "task": "Metrics: precision/recall/F1, ROC-AUC, confusion matrix, class imbalance handling", "level": null, "detail": null}]}, {"m": "Unsupervised", "items": [{"id": "classicm.2.0", "task": "K-Means (+ elbow, silhouette), hierarchical, DBSCAN", "level": null, "detail": null}, {"id": "classicm.2.1", "task": "PCA in practice; t-SNE/UMAP (concept)", "level": null, "detail": null}]}, {"m": "Model craft", "items": [{"id": "classicm.3.0", "task": "Bias-variance, underfit/overfit, learning curves", "level": null, "detail": null}, {"id": "classicm.3.1", "task": "Cross-validation, hyperparameter search (grid/random/Optuna)", "level": null, "detail": null}, {"id": "classicm.3.2", "task": "Feature engineering, scaling, encoding, leakage traps", "level": null, "detail": null}, {"id": "classicm.3.3", "task": "Ensembles: bagging, Random Forest, boosting — XGBoost/LightGBM", "level": null, "detail": null}, {"id": "classicm.3.4", "task": "2 end-to-end Kaggle-style projects with clean notebooks", "level": null, "detail": null}]}]}, {"t": "Deep Learning", "track": "ml", "wk": "Weeks 24–27", "tag": "PyTorch (Nvidia-relevant)", "mods": [{"m": "Neural nets from first principles", "items": [{"id": "deeplear.0.0", "task": "Perceptron → MLP; forward pass math", "level": null, "detail": null}, {"id": "deeplear.0.1", "task": "Backprop by hand on a tiny network once", "level": null, "detail": null}, {"id": "deeplear.0.2", "task": "Activations, loss functions, weight init, batch norm, dropout", "level": null, "detail": null}]}, {"m": "PyTorch hands-on", "items": [{"id": "deeplear.1.0", "task": "Tensors, autograd, nn.Module, Dataset/DataLoader, training loop from scratch", "level": null, "detail": null}, {"id": "deeplear.1.1", "task": "Train an image classifier (CNN: conv, pooling, ResNet idea, transfer learning)", "level": null, "detail": null}, {"id": "deeplear.1.2", "task": "Sequences: RNN/LSTM concept → why attention replaced them", "level": null, "detail": null}]}, {"m": "GPU literacy (Nvidia edge)", "items": [{"id": "deeplear.2.0", "task": "How GPUs execute: kernels, threads, memory hierarchy (concept level)", "level": null, "detail": null}, {"id": "deeplear.2.1", "task": "Mixed precision (AMP), batching for throughput; profile one training run", "level": null, "detail": null}, {"id": "deeplear.2.2", "task": "Optional stretch: write one toy CUDA kernel or use Numba", "level": null, "detail": null}]}]}, {"t": "LLMs, RAG & GenAI", "track": "ml", "wk": "Weeks 27–30", "tag": "Your edge", "mods": [{"m": "Transformers & LLMs", "items": [{"id": "llmsragg.0.0", "task": "Read 'Attention Is All You Need' + Illustrated Transformer; explain Q/K/V from memory", "level": null, "detail": null}, {"id": "llmsragg.0.1", "task": "Tokenization (BPE), embeddings, positional encoding", "level": null, "detail": null}, {"id": "llmsragg.0.2", "task": "Sampling: temperature, top-p; context windows; prompting, function calling, structured outputs", "level": null, "detail": null}]}, {"m": "RAG (build it properly)", "items": [{"id": "llmsragg.1.0", "task": "Chunking strategies + embeddings + vector DB (pgvector or FAISS or Chroma)", "level": null, "detail": null}, {"id": "llmsragg.1.1", "task": "Retrieval quality: hybrid search, reranking; evaluate with RAGAS", "level": null, "detail": null}, {"id": "llmsragg.1.2", "task": "Build one production-shaped RAG app with citations", "level": null, "detail": null}]}, {"m": "Fine-tuning & serving", "items": [{"id": "llmsragg.2.0", "task": "LoRA/QLoRA with PEFT — fine-tune a small open model once", "level": null, "detail": null}, {"id": "llmsragg.2.1", "task": "Serving: vLLM, quantization (GGUF/AWQ concepts), latency/cost tradeoffs", "level": null, "detail": null}, {"id": "llmsragg.2.2", "task": "Agents: tool use, planning loops, memory/state, guardrails, eval & observability", "level": null, "detail": null}]}]}, {"t": "Flagship Projects & Open Source", "track": "proj", "wk": "Weeks 8–30 (ongoing)", "tag": "Build to stand out", "mods": [{"m": "Flagship 1 — distributed systems", "items": [{"id": "flagship.0.0", "task": "Scalable URL shortener OR real-time chat: sharding, rate limiting, caching, Kafka, observability", "level": null, "detail": null}, {"id": "flagship.0.1", "task": "Deploy it, load-test it (k6/JMeter), publish the architecture write-up", "level": null, "detail": null}]}, {"m": "Flagship 2 — the mentor super-agent (this project!)", "items": [{"id": "flagship.1.0", "task": "Two-way Slack agent with adaptive planning (you're building it now)", "level": null, "detail": null}, {"id": "flagship.1.1", "task": "RAG over your own curriculum + notes", "level": null, "detail": null}, {"id": "flagship.1.2", "task": "Progress analytics + this dashboard as its UI", "level": null, "detail": null}, {"id": "flagship.1.3", "task": "Case-study write-up — unique, personal, memorable", "level": null, "detail": null}]}, {"m": "Ship something public", "items": [{"id": "flagship.2.0", "task": "Publish an npm or PyPI package solving a real pain (e.g., LLM cost tracker, Slack-agent toolkit, typed RAG utils)", "level": null, "detail": null}, {"id": "flagship.2.1", "task": "Docs + tests + CI; chase real downloads/stars", "level": null, "detail": null}, {"id": "flagship.2.2", "task": "2–3 merged PRs in real OSS (LangChain, a PyTorch tool, or a Spring/Java lib)", "level": null, "detail": null}]}, {"m": "Polish", "items": [{"id": "flagship.3.0", "task": "Strong READMEs, demo videos, one blog post per project", "level": null, "detail": null}]}]}, {"t": "Brand, Resume & Presence", "track": "apply", "wk": "Weeks 4–30 (ongoing)", "tag": "Get found", "mods": [{"m": "Assets", "items": [{"id": "brandres.0.0", "task": "1-page ATS resume, tailored per role", "level": null, "detail": null}, {"id": "brandres.0.1", "task": "GitHub: pinned repos, green graph, profile README", "level": null, "detail": null}, {"id": "brandres.0.2", "task": "LinkedIn: keyword headline, recruiter-only Open-to-Work", "level": null, "detail": null}, {"id": "brandres.0.3", "task": "Portfolio site + active blog", "level": null, "detail": null}]}, {"m": "Build in public", "items": [{"id": "brandres.1.0", "task": "Post projects + learnings on LinkedIn/X weekly — recruiters come to you", "level": null, "detail": null}]}]}, {"t": "Applications & Interviews", "track": "apply", "wk": "Weeks 22–34+", "tag": "Close it", "mods": [{"m": "Get the interview", "items": [{"id": "applicat.0.0", "task": "Referrals first: map employees/alumni at targets, short specific asks with resume", "level": null, "detail": null}, {"id": "applicat.0.1", "task": "Apply within 24–48h of postings going live", "level": null, "detail": null}, {"id": "applicat.0.2", "task": "Personalized recruiter outreach", "level": null, "detail": null}]}, {"m": "Company-specific", "items": [{"id": "applicat.1.0", "task": "Google: clean DSA + communication, Googleyness/behavioral, hiring committee", "level": null, "detail": null}, {"id": "applicat.1.1", "task": "Microsoft: coding + design + behavioral loop, as-appropriate round", "level": null, "detail": null}, {"id": "applicat.1.2", "task": "Nvidia: CS fundamentals, often C++, systems/GPU or DL depth per team", "level": null, "detail": null}]}, {"m": "Behavioral & mocks", "items": [{"id": "applicat.2.0", "task": "10–12 STAR stories from real work (iKhedut scale, bank security, hackathons)", "level": null, "detail": null}, {"id": "applicat.2.1", "task": "15–20 mock interviews (Pramp, interviewing.io, peers)", "level": null, "detail": null}]}, {"m": "Offer & negotiation", "items": [{"id": "applicat.3.0", "task": "Understand base + stock + bonus and level bands before saying yes", "level": null, "detail": null}, {"id": "applicat.3.1", "task": "Aim for competing offers for leverage (cross-check specifics with recent hires)", "level": null, "detail": null}]}]}];
+const PROJECTS = [{"id": "capstone.kavach", "name": "Kavach — Compliance-Grade AI Document Intelligence Platform", "tagline": "A private, audit-ready AI layer that lets regulated organizations turn their document archives into an instantly searchable, source-cited assistant — without data ever leaving their control.", "flagship": true, "why_strong": ["Founder-market fit: you've SHIPPED banking security, a 500K-user gov portal, and an NLP doc pipeline — this productizes your exact real experience, which almost no other new grad can claim.", "Real, funded pain: cooperative banks, NBFCs, insurers and government bodies can't paste sensitive documents into public ChatGPT for compliance reasons, yet desperately need document search & Q&A. That gap is the wedge.", "It forces you to use every track in this roadmap — so any interview question maps to 'I built that.'"], "stack": {"backend": ["Spring Boot microservices (auth, ingestion, RAG, billing, admin)", "API gateway (Spring Cloud Gateway)", "REST + gRPC between services"], "security": ["JWT + RBAC", "Strict multi-tenant data isolation", "Immutable audit log of every query & access", "Encryption at rest + in transit"], "data": ["PostgreSQL + pgvector (embeddings)", "Per-tenant isolation / sharding for scale", "Redis for cache + rate limiting"], "async": ["Kafka pipeline: upload → OCR → chunk → embed → index (fully async, retryable)"], "ai": ["RAG: chunking, hybrid retrieval, reranking, source-cited answers", "Pluggable LLM (Z.ai / Gemini / self-hosted for a privacy tier)", "Answer-quality eval with RAGAS", "Optional LoRA fine-tune for domain terms"], "infra": ["Docker + Kubernetes", "CI/CD via GitHub Actions", "Terraform (IaC)", "Prometheus + Grafana observability", "Deployed on AWS"], "frontend": ["React / Next.js dashboard: upload, chat-with-citations, admin, usage analytics", "Stripe billing (per-seat + metered usage)"]}, "proves": [{"skill": "System design (HLD)", "how": "multi-service, sharded, event-driven architecture you can whiteboard"}, {"skill": "Java / Spring depth", "how": "security, transactions, async, resilience — all applied, not theoretical"}, {"skill": "Distributed systems", "how": "Kafka pipeline, idempotency, retries, consistency across tenants"}, {"skill": "AI / LLM / RAG", "how": "an end-to-end retrieval system with evaluation, not a toy demo"}, {"skill": "Cloud / DevOps", "how": "containerized, IaC-provisioned, observable, CI/CD deployed"}, {"skill": "Product sense", "how": "real users, billing, and a compliance story — rare in a portfolio"}], "build_order": ["M1 — Single-tenant MVP: upload a PDF, ask a question, get a cited answer (RAG core).", "M2 — Harden RAG: chunking strategy, hybrid search + reranking, RAGAS evaluation.", "M3 — Multi-tenant + auth: JWT/RBAC, per-tenant isolation, audit logging.", "M4 — Async pipeline: move ingestion to a Kafka worker, make it retryable & idempotent.", "M5 — Billing + admin dashboard: Stripe, usage metering, tenant analytics.", "M6 — Productionize: Docker/K8s, Terraform, Prometheus/Grafana, load test, write the case study."], "sell_kit": {"resume_bullets": ["Built a multi-tenant, compliance-grade AI document platform (Spring microservices, Kafka, pgvector, Kubernetes) serving source-cited answers over private document archives with full audit logging.", "Designed an async ingestion pipeline (OCR → chunk → embed → index) processing documents with idempotent, retryable Kafka workers.", "Implemented strict tenant isolation, JWT/RBAC and an immutable audit trail to meet regulated-industry compliance requirements."], "linkedin_hook": "Regulated companies can't paste sensitive docs into ChatGPT — so I built Kavach: a private, audit-ready AI that answers questions over your own document archive, with citations, and never leaks your data. Here's the architecture 🧵", "monetization": ["Freemium → per-seat + metered usage (Stripe).", "Open-core: OSS the RAG engine for stars/adoption, charge for the multi-tenant + compliance layer.", "Beachhead market: cooperative banks & NBFCs in India (you have domain credibility here), then expand."], "interview_30s": "Regulated orgs have huge document archives and real compliance limits on public AI tools. Kavach is a self-hostable, multi-tenant RAG platform that answers questions over their own documents with citations and a full audit log. I built it as Spring microservices with a Kafka ingestion pipeline, pgvector for retrieval, tenant isolation, and Stripe billing — deployed on Kubernetes with full observability.", "likely_followups": ["How do you guarantee one tenant can never see another's data?", "How do you keep the ingestion pipeline idempotent and handle re-processing?", "How do you evaluate answer quality and prevent hallucinated citations?", "How would this scale to 10k tenants / millions of documents?"]}}, {"id": "capstone.oss", "name": "Alt / companion — a published open-source library", "tagline": "Ship one npm or PyPI package people actually install — sellable via adoption and stars, and a natural spin-out from Kavach.", "flagship": false, "why_strong": ["Extract the reusable core of Kavach (e.g. a typed RAG toolkit, or an 'LLM cost + eval tracker') into a standalone library.", "Real downloads/stars are a credibility signal Google/Microsoft interviewers respect.", "Low extra effort once Kavach exists — you're packaging what you already built."], "sell_kit": {"resume_bullets": ["Authored and published an open-source [RAG/LLM-ops] library with X downloads / Y GitHub stars, used by other developers."], "monetization": ["Open-core or sponsorship; primarily a reputation + hiring asset."]}}];
+/* ---------------- STATE + STORAGE ---------------- */
+const KEY="launchctrl_v2";
+let mem=null;
+const defaultState=()=>({done:{},probs:{easy:0,med:0,hard:0},hours:0,days:[],target:"",apps:[],today:null});
+let S=defaultState();
+
+/* Storage backend, picked at runtime:
+   1) localStorage  -> when deployed (GitHub Pages / Termux / any browser)
+   2) window.storage -> when viewed inside Claude
+   3) in-memory     -> last resort (session only)                       */
+const store=(()=>{
+  try{
+    localStorage.setItem("__lc_t","1");localStorage.removeItem("__lc_t");
+    return {
+      async get(k){const v=localStorage.getItem(k);return v?{value:v}:null;},
+      async set(k,v){localStorage.setItem(k,v);}
+    };
+  }catch(e){}
+  if(typeof window!=="undefined"&&window.storage)return window.storage;
+  return {async get(){return mem?{value:JSON.stringify(mem)}:null;},async set(){}};
+})();
+
+async function load(){
+  try{
+    const r=await store.get(KEY);
+    if(r&&r.value){S=Object.assign(defaultState(),JSON.parse(r.value));}
+  }catch(e){ if(mem)S=mem; }
+}
+let saveT=null;
+async function save(){
+  mem=S;
+  clearTimeout(saveT);
+  saveT=setTimeout(async()=>{
+    try{ await store.set(KEY,JSON.stringify(S)); flash(); }
+    catch(e){ /* storage unavailable — session-only, no crash */ }
+  },350);
+}
+function flash(){const f=document.getElementById("flash");f.classList.add("show");setTimeout(()=>f.classList.remove("show"),900);}
+
+/* ---------------- HELPERS ---------------- */
+const $=s=>document.querySelector(s);
+function phaseStats(pi){
+  const p=PHASES[pi];let t=0,d=0;
+  p.mods.forEach(m=>m.items.forEach(it=>{t++;if(S.done[it.id])d++;}));
+  return {t,d,pct:t?Math.round(d/t*100):0};
+}
+function trackStats(tr){
+  let t=0,d=0;
+  PHASES.forEach(p=>{if(p.track!==tr)return;p.mods.forEach(m=>m.items.forEach(it=>{t++;if(S.done[it.id])d++;}));});
+  return {t,d,pct:t?Math.round(d/t*100):0};
+}
+function overall(){let t=0,d=0;PHASES.forEach((p,pi)=>{const s=phaseStats(pi);t+=s.t;d+=s.d;});return{t,d,pct:t?Math.round(d/t*100):0};}
+function totalProbs(){return S.probs.easy+S.probs.med+S.probs.hard;}
+function computeStreak(){
+  if(!S.days.length)return 0;
+  const set=new Set(S.days);let streak=0;const d=new Date();
+  for(;;){const iso=d.toISOString().slice(0,10);if(set.has(iso)){streak++;d.setDate(d.getDate()-1);}else break;}
+  // allow streak to still count if today not yet logged but yesterday was
+  if(streak===0){const y=new Date();y.setDate(y.getDate()-1);if(set.has(y.toISOString().slice(0,10))){let dd=new Date(y);for(;;){const iso=dd.toISOString().slice(0,10);if(set.has(iso)){streak++;dd.setDate(dd.getDate()-1);}else break;}}}
+  return streak;
+}
+
+/* ---------------- RENDER: ROADMAP ---------------- */
+function renderRoadmap(){
+  const root=$("#roadmap");root.innerHTML="";
+  PHASES.forEach((p,pi)=>{
+    const st=phaseStats(pi);const col=TRACKS[p.track].color;
+    const ph=document.createElement("div");ph.className="phase";
+    ph.innerHTML=`
+      <div class="ph-head">
+        <div class="ph-idx" style="background:${col}">${String(pi).padStart(2,"0")}</div>
+        <div class="ph-meta">
+          <div class="ph-title">${p.t}</div>
+          <div class="ph-sub"><span>${p.wk}</span><span class="tag">${TRACKS[p.track].name}</span><span>${p.tag}</span></div>
+        </div>
+        <div class="ph-prog">
+          <div class="mini-bar"><i style="width:${st.pct}%;background:${col}"></i></div>
+          <div class="ph-pct">${st.pct}%</div>
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="ph-body"></div>`;
+    const body=ph.querySelector(".ph-body");
+    p.mods.forEach((m,mi)=>{
+      const mod=document.createElement("div");mod.className="module";
+      mod.innerHTML=`<div class="mod-title">${m.m}</div>`;
+      m.items.forEach((it)=>{
+        const id=it.id;const done=!!S.done[id];
+        const hasDetail=it.detail&&it.detail.length;
+        const task=document.createElement("div");task.className="task"+(done?" done":"");
+        const badge=it.level==="advanced"?`<span class="badge adv">Adv</span>`:(it.level==="core"?`<span class="badge">Core</span>`:``);
+        const chev=hasDetail?`<svg class="tchev" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`:``;
+        const detail=hasDetail?`<div class="tdetail"><ul>${it.detail.map(b=>`<li>${b}</li>`).join("")}</ul></div>`:``;
+        task.innerHTML=`<div class="trow"><div class="cb"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke="#0F1522" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="txt">${it.task}</div>${badge}${chev}</div>${detail}`;
+        const cb=task.querySelector(".cb");
+        cb.addEventListener("click",(e)=>{
+          e.stopPropagation();
+          S.done[id]=!S.done[id];if(!S.done[id])delete S.done[id];
+          task.classList.toggle("done");
+          const ns=phaseStats(pi);ph.querySelector(".mini-bar i").style.width=ns.pct+"%";ph.querySelector(".ph-pct").textContent=ns.pct+"%";
+          refreshGauges();save();
+        });
+        task.querySelector(".trow").addEventListener("click",(e)=>{
+          if(e.target.closest(".cb"))return;
+          if(hasDetail)task.classList.toggle("open");
+        });
+        mod.appendChild(task);
+      });
+      body.appendChild(mod);
+    });
+    ph.querySelector(".ph-head").addEventListener("click",()=>ph.classList.toggle("open"));
+    if(pi<2)ph.classList.add("open");
+    root.appendChild(ph);
+  });
+}
+
+/* ---------------- RENDER: GAUGES / CC ---------------- */
+function refreshGauges(){
+  const o=overall();
+  const circ=527.8;
+  $("#readRing").style.strokeDashoffset=circ*(1-o.pct/100);
+  $("#readNum").textContent=o.pct+"%";
+  $("#readTasks").textContent=`${o.d} / ${o.t} objectives complete`;
+  // track bars
+  const tb=$("#trackBars");tb.innerHTML="";
+  Object.keys(TRACKS).forEach(tr=>{
+    const s=trackStats(tr);const c=TRACKS[tr].color;
+    const el=document.createElement("div");el.className="track";
+    el.innerHTML=`<div class="lab"><span>${TRACKS[tr].name}</span><span class="pct">${s.d}/${s.t} · ${s.pct}%</span></div><div class="bar"><i style="width:${s.pct}%;background:${c}"></i></div>`;
+    tb.appendChild(el);
+  });
+  // stats
+  $("#ccProbs").textContent=totalProbs();
+  $("#ccStreak").innerHTML=computeStreak()+' <small>days</small>';
+  $("#ccHours").textContent=Math.round(S.hours*10)/10;
+  $("#ccApps").textContent=S.apps.filter(a=>a.stage!=="Rejected").length;
+  updateCountdown();
+}
+function updateCountdown(){
+  if(!S.target){$("#cdD").textContent="—";$("#cdW").textContent="—";return;}
+  const diff=Math.ceil((new Date(S.target)-new Date())/86400000);
+  $("#cdD").textContent=diff>0?diff:0;$("#cdW").textContent=diff>0?Math.floor(diff/7):0;
+}
+
+/* ---------------- RENDER: LOG ---------------- */
+function renderLog(){
+  $("#cEasy").textContent=S.probs.easy;$("#cMed").textContent=S.probs.med;$("#cHard").textContent=S.probs.hard;
+  const tot=totalProbs();$("#cTotal").textContent=tot;
+  $("#probBar").style.width=Math.min(100,tot/450*100)+"%";
+  $("#logStreak").textContent=computeStreak();
+  // heatmap 84 days
+  const heat=$("#heat");heat.innerHTML="";const set=new Set(S.days);
+  for(let i=83;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const iso=d.toISOString().slice(0,10);
+    const c=document.createElement("div");c.className="cell"+(set.has(iso)?" c":"");c.title=iso;heat.appendChild(c);}
+}
+
+/* ---------------- RENDER: APPS ---------------- */
+const STAGE_COLOR={"Wishlist":"var(--muted)","Applied":"var(--cyan)","OA / Online test":"var(--gold)","Phone screen":"var(--gold)","Onsite loop":"var(--orange)","Offer":"var(--green)","Rejected":"var(--red)"};
+const REF_LABEL={none:"—",asked:"Asked",got:"✓ Secured"};
+const STAGES=["Wishlist","Applied","OA / Online test","Phone screen","Onsite loop","Offer","Rejected"];
+function renderApps(){
+  const b=$("#appBody");b.innerHTML="";
+  $("#appEmpty").style.display=S.apps.length?"none":"block";
+  S.apps.forEach((a,idx)=>{
+    const tr=document.createElement("tr");
+    const stageOpts=STAGES.map(s=>`<option ${s===a.stage?"selected":""}>${s}</option>`).join("");
+    tr.innerHTML=`
+      <td style="font-weight:600">${a.co}</td>
+      <td style="color:var(--muted)">${a.role||"—"}</td>
+      <td><span class="pill" style="color:${a.ref==='got'?'var(--green)':a.ref==='asked'?'var(--gold)':'var(--muted)'}">${REF_LABEL[a.ref]}</span></td>
+      <td><select data-i="${idx}" class="stageSel" style="border-color:${STAGE_COLOR[a.stage]};color:${STAGE_COLOR[a.stage]}">${stageOpts}</select></td>
+      <td><button class="del" data-i="${idx}">remove</button></td>`;
+    b.appendChild(tr);
+  });
+  b.querySelectorAll(".stageSel").forEach(sel=>sel.addEventListener("change",e=>{S.apps[+e.target.dataset.i].stage=e.target.value;renderApps();refreshGauges();save();}));
+  b.querySelectorAll(".del").forEach(btn=>btn.addEventListener("click",e=>{S.apps.splice(+e.target.dataset.i,1);renderApps();refreshGauges();save();}));
+}
+
+/* ---------------- EVENTS ---------------- */
+function wire(){
+  // tabs
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+    t.classList.add("on");$("#v-"+t.dataset.v).classList.add("on");
+  }));
+  // problem counters
+  document.querySelectorAll(".counter .btn").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.diff,d=+b.dataset.d;S.probs[k]=Math.max(0,S.probs[k]+d);
+    renderLog();refreshGauges();save();
+  }));
+  // log today
+  $("#logToday").addEventListener("click",()=>{
+    const iso=new Date().toISOString().slice(0,10);
+    if(!S.days.includes(iso))S.days.push(iso);
+    S.hours+=parseFloat($("#hoursIn").value||0);
+    renderLog();refreshGauges();save();
+  });
+  // target date
+  $("#targetDate").addEventListener("change",e=>{S.target=e.target.value;updateCountdown();save();});
+  // add app
+  $("#addApp").addEventListener("click",()=>{
+    const co=$("#aCo").value.trim();if(!co)return;
+    S.apps.push({co,role:$("#aRole").value.trim(),ref:$("#aRef").value,stage:$("#aStage").value});
+    $("#aCo").value="";$("#aRole").value="";
+    renderApps();refreshGauges();save();
+  });
+  // reset
+  $("#resetBtn").addEventListener("click",()=>{
+    if(confirm("Reset ALL progress? This clears every checkbox, counter, log and application.")){
+      S=defaultState();mem=S;renderRoadmap();renderLog();renderApps();refreshGauges();renderToday();$("#targetDate").value="";save();
+    }
+  });
+}
+
+/* ---------------- RENDER: CAPSTONE ---------------- */
+function renderProjects(){
+  const pr=$("#projects");if(!pr)return;pr.innerHTML="";
+  (typeof PROJECTS!=="undefined"?PROJECTS:[]).forEach(p=>{
+    const el=document.createElement("div");el.className="proj"+(p.flagship?" flag":"");
+    let html=`<div class="proj-name">${p.name}${p.flagship?'<span class="flagtag">Flagship</span>':''}</div><div class="tagline">${p.tagline}</div>`;
+    if(p.why_strong)html+=`<div class="blk"><h4>Why the idea is strong</h4><ul>${p.why_strong.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+    if(p.stack){const map={backend:"Backend",security:"Security",data:"Data",async:"Async / Streaming",ai:"AI / RAG",infra:"Infra / DevOps",frontend:"Frontend / Product"};
+      let cells="";Object.keys(p.stack).forEach(k=>{cells+=`<div class="stack-cell"><div class="k">${map[k]||k}</div><div class="v">${p.stack[k].join(" · ")}</div></div>`;});
+      html+=`<div class="blk"><h4>Stack — one project, every track</h4><div class="stack-grid">${cells}</div></div>`;}
+    if(p.proves)html+=`<div class="blk"><h4>What each part proves in interviews</h4><div class="proves">${p.proves.map(x=>`<div class="prove"><b>${x.skill}</b><span>${x.how}</span></div>`).join("")}</div></div>`;
+    if(p.build_order)html+=`<div class="blk"><h4>Build order</h4><ul>${p.build_order.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+    if(p.sell_kit){const s=p.sell_kit;let sk=`<div class="sellkit"><div style="font-family:var(--disp);font-size:15px;color:var(--green);margin-bottom:4px">Sell kit — what the agent's <code>pitch</code> command generates</div>`;
+      if(s.interview_30s)sk+=`<div class="k">30-second pitch</div><div class="quote">${s.interview_30s}</div>`;
+      if(s.linkedin_hook)sk+=`<div class="k">Build-in-public hook</div><div class="quote">${s.linkedin_hook}</div>`;
+      if(s.resume_bullets)sk+=`<div class="k">Résumé bullets</div><ul>${s.resume_bullets.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+      if(s.likely_followups)sk+=`<div class="k">Likely interview follow-ups</div><ul>${s.likely_followups.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+      if(s.monetization)sk+=`<div class="k">How you'd monetize</div><ul>${s.monetization.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+      sk+=`</div>`;html+=sk;}
+    el.innerHTML=html;pr.appendChild(el);
+  });
+}
+
+/* ---------------- RENDER: TODAY (from synced agent state) ---------------- */
+const TIER={max:{c:"max",label:"Max / Push"},steady:{c:"steady",label:"Steady"},recovery:{c:"recovery",label:"Recovery"}};
+function renderToday(){
+  const t=S.today||null;
+  const eb=$("#energyBox"),tt=$("#todayTasks"),sc=$("#schedule"),note=$("#todayNote");
+  if(!t||(!t.schedule&&!t.tasks)){ if(note)note.style.display="block"; if(eb)eb.innerHTML=`<div class="emeta" style="color:var(--muted2)">No plan yet — say <code>plan</code> to your agent in Slack.</div>`; if(tt)tt.innerHTML="";if(sc)sc.innerHTML="";return; }
+  if(note)note.style.display="none";
+  const tier=TIER[t.intensity]||TIER.steady;
+  if(eb)eb.innerHTML=`<div class="ebig">${t.energy!=null?t.energy:"—"}${typeof t.energy==="number"?'<span style="font-size:16px;color:var(--muted)">/10</span>':''}</div>
+    <span class="etier ${tier.c}">${tier.label}</span>
+    <div class="emeta" style="margin-top:12px">Wake: <b>${t.wake||"—"}</b><br>Planned focus: <b>${t.focus_hours!=null?t.focus_hours+"h":"—"}</b>${t.note?`<br><span style="color:var(--muted2)">${t.note}</span>`:""}</div>`;
+  if(tt){const tasks=t.tasks||[];tt.innerHTML=tasks.length?tasks.map(x=>`<div class="ttask ${x.done?"done":""}"><div class="tk"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke="#0F1522" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>${x.task}</div></div>`).join(""):`<div class="emeta" style="color:var(--muted2)">No tasks set.</div>`;}
+  if(sc){const bl=t.schedule||[];sc.innerHTML=bl.length?bl.map(b=>`<div class="sblock"><div class="stime">${b.time}</div><div class="sact">${b.act}</div></div>`).join(""):`<div class="emeta" style="color:var(--muted2)">No schedule yet.</div>`;}
+}
+
+/* ---------------- LIVE SYNC (deployed mode) ---------------- */
+async function syncFromRepo(){
+  // curriculum override (agent 'expand' updates)
+  try{const c=await fetch("curriculum.json",{cache:"no-store"});if(c.ok){const j=await c.json();if(j.phases){window.PHASES=j.phases;if(j.projects)window.PROJECTS=j.projects;renderRoadmap();renderProjects();}}}catch(e){}
+  // live agent state (schedule, energy, tasks, stats)
+  try{const r=await fetch("state.json",{cache:"no-store"});if(r.ok){const st=await r.json();
+    S.today={energy:st.energy,intensity:st.intensity,wake:(st.today||{}).wake,focus_hours:(st.today||{}).focus_hours,note:(st.today||{}).note,
+             schedule:(st.today||{}).schedule,tasks:(st.tasks_today||[]).map(x=>({task:x.task,done:x.done}))};
+    if(st.problems_solved){S.probs={easy:st.problems_solved.easy||0,med:st.problems_solved.medium||0,hard:st.problems_solved.hard||0};}
+    renderToday();renderLog();refreshGauges();
+  }}catch(e){/* not deployed / no agent yet — dashboard runs standalone */}
+}
+
+/* ---------------- BOOT ---------------- */
+(async function(){
+  await load();
+  if(S.target)$("#targetDate").value=S.target;
+  wire();renderRoadmap();renderProjects();renderLog();renderApps();refreshGauges();renderToday();
+  syncFromRepo();
+  setInterval(syncFromRepo,60000);
+})();
+</script>
