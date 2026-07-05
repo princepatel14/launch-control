@@ -1,0 +1,32 @@
+{
+  "profile": "Prince Patel, full-stack dev (Java/Spring/React), 2 yrs exp. Goal: off-campus offer at Google/Nvidia/Microsoft, top package.",
+  "settings": {
+    "office_start": "09:30",
+    "office_end": "18:30",
+    "commute_min": 45,
+    "wake_default": "06:00",
+    "parallel": "IELTS prep (short daily slot)"
+  },
+  "current_focus": "Phase 0 setup, then DSA foundations + Java refresh in parallel.",
+  "goals": [],
+  "energy": null,
+  "intensity": "steady",
+  "today": {
+    "date": "2026-07-05",
+    "wake": "06:00",
+    "focus_hours": 4,
+    "note": "",
+    "schedule": []
+  },
+  "tasks_today": [],
+  "revision_queue": [],
+  "backlog_notes": [],
+  "problems_solved": {
+    "easy": 0,
+    "medium": 0,
+    "hard": 0
+  },
+  "energy_history": [],
+  "history": [],
+  "last_plan_date": "2026-07-05"
+}
